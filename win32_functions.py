@@ -100,8 +100,9 @@ def set_focus(process_name):
         except RuntimeError:
             print("Window Not Responding")
             time.sleep(3)
-def set_focus_win32(process_name):
+def set_focus_win32(process_name, retry_limit=0):
     pid = get_pid_window(process_name)
+    retrys = 0
     if pid is False:
         return False
     while True:
@@ -111,6 +112,11 @@ def set_focus_win32(process_name):
 
             if hwnd:
                 while ctypes.windll.user32.IsHungAppWindow(hwnd):
+                    if retry_limit > 0:
+                        if retrys >= retry_limit:
+                            return False
+                        else:
+                            retrys =+ 1
                     print("Window Not Responding")
                     time.sleep(3)
                 win32gui.ShowWindow(hwnd, win32con.SW_RESTORE)

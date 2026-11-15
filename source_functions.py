@@ -20,7 +20,7 @@ def run_cmd(cmd, process_name):
     import pydirectinput
     import pyautogui
     import time
-    win32_functions.set_focus_win32(process_name)
+    win32_functions.set_focus_win32(process_name, retry_limit=10)
     pydirectinput.FAILSAFE = False
     pyautogui.FAILSAFE = False
     pydirectinput.press('F7')
@@ -227,6 +227,10 @@ def reset_game(gamedir, logfilename, appid, process_name, logfile, gamelogs_dir,
     import fileinuse_functions
     
     # RESET GAME AND LOGS BREAK
+    # Make a Clean Exit of tf2 Why Did I Not Do This??
+    run_cmd("exit", process_name)
+    # Wait
+    time.sleep(1.5)
     os.system(f"taskkill /f /im {process_name}")
     while(fileinuse_functions.is_file_in_use(logfile) == True):
         pass
